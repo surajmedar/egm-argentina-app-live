@@ -1,0 +1,26 @@
+# Flutter and Dart generated files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+android/.gradle/
+android/.kotlin/
+android/app/.cxx/
+android/app/debug/
+android/app/profile/
+android/app/release/
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Debug-iphonesimulator/
+
+# Local IDE files
+.idea/
+*.iml
+
+# Signing credentials and local logs
+*.jks
+flutter_*.log
