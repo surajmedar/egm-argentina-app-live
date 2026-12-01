@@ -1,4 +1,4 @@
-# egm-argentina-app-live
+# egmfoundation
 
 A new Flutter project.
 
