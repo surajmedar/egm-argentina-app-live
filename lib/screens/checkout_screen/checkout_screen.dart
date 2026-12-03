@@ -670,29 +670,27 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
 
   Future<void> _processPayment(
       BuildContext context, CheckoutCubit cubit) async {
-    if (context.mounted) {
-      CustomBrainTreeClass.braintreePayment(context,
-              amount: "${widget.cartModel?.totalOrderPrice?.toInt() ?? 0}",
-              currency: UserSessionManager.getCurrencyCode(),
-              name:
-                  "${UserSessionManager.getFName()} ${UserSessionManager.getLName()}",
-              address: widget.selectedAddress?.text ?? "",
-              email: UserSessionManager.getEmail(),
-          phone: '')
-          .then((val) async {
-        if (val) {
-          if (mounted) {
-            _processOrder(cubit);
-          }
-        } else {
-          if (context.mounted) {
-            CommonLoading.showSnackBar(
-                context,
-                LangStrings.paymentProcessFailedTryAgain(context),
-                SnackBarTypes.failure);
-          }
-        }
-      });
+    final approved = await CustomMercadoPagoClass.mercadoPagoPayment(
+      context,
+      amount: "${widget.cartModel?.totalOrderPrice ?? 0}", // no .toInt(), see note below
+      currency: UserSessionManager.getCurrencyCode(),
+      name:
+      "${UserSessionManager.getFName()} ${UserSessionManager.getLName()}",
+      email: UserSessionManager.getEmail(),
+      orderNumber: widget.orderNumber ?? "",
+      phone: '',
+    );
+
+    if (!mounted) return;
+
+    if (approved) {
+      _processOrder(cubit);
+    } else {
+      CommonLoading.showSnackBar(
+        this.context,
+        LangStrings.paymentProcessFailedTryAgain(this.context),
+        SnackBarTypes.failure,
+      );
     }
   }
 

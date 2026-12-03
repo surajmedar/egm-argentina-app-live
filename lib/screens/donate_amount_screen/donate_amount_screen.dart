@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:egmfoundation/constants/common_diolog.dart';
 import 'package:egmfoundation/constants/constant_files.dart';
@@ -457,42 +459,38 @@ class _DonateAmountScreenState extends State<DonateAmountScreen> {
                 taxIntiNumberController.text,
                 instructionController.text,
               );
-              if (isValid) {
-                if (context.mounted) {
-                  CustomBrainTreeClass.braintreePayment(
-                      context,
-                      amount: amountController.text,
-                      currency: cubit.indexVal,
-                      name: nameController.text,
-                      email: emailController.text,
-                      phone: phoneController.text,
-                      address: donorAddressController.text,
-                      countryString: countryString
-                  ).then((val) async {
-                    if (val == true) {
-                      if (context.mounted) {
-                        await cubit.getSaveDonations(
-                            context,
-                            amountController.text,
-                            nameController.text,
-                            emailController.text,
-                            phoneController.text,
-                            donorAddressController.text,
-                            taxIntiNumberController.text,
-                            val ? 2 : 3,
-                            instructionController.text
-                        );
-                      }
-                    } else {
-                      if (context.mounted) {
-                        CommonLoading.showSnackBar(
-                            context,
-                            LangStrings.paymentProcessFailedTryAgain(context),
-                            SnackBarTypes.failure);
-                      }
-                    }
-                  });
-                }
+              if (!isValid || !context.mounted) return;
+
+              final paid = await CustomMercadoPagoClass.mercadoPagoPayment(
+                context,
+                amount: amountController.text,
+                currency: cubit.indexVal,
+                name: nameController.text,
+                email: emailController.text,
+                orderNumber: _generateDonationRef(),
+                phone: phoneController.text,
+              );
+
+              if (!context.mounted) return;
+
+              if (paid) {
+                await cubit.getSaveDonations(
+                  context,
+                  amountController.text,
+                  nameController.text,
+                  emailController.text,
+                  phoneController.text,
+                  donorAddressController.text,
+                  taxIntiNumberController.text,
+                  2, // payment status: success
+                  instructionController.text,
+                );
+              } else {
+                CommonLoading.showSnackBar(
+                  context,
+                  LangStrings.paymentProcessFailedTryAgain(context),
+                  SnackBarTypes.failure,
+                );
               }
             },
             width: double.infinity,
@@ -501,6 +499,14 @@ class _DonateAmountScreenState extends State<DonateAmountScreen> {
         ),
       ),
     );
+  }
+
+  String _generateDonationRef() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    final rnd = Random.secure();
+    final suffix =
+    List.generate(12, (_) => chars[rnd.nextInt(chars.length)]).join();
+    return 'DON-$suffix';
   }
 
   Future<void> showDonationThankDialog(

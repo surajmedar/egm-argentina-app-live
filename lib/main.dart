@@ -25,6 +25,11 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await UserSessionManager.init();
   getItSetupInit();
+  MercadoPagoSDK.shared.initialize(
+    publicKey: 'APP_USR-a4a037e5-cc40-43ba-acc0-c68788701f56',
+    countryCode: 'US',
+    analyticsEnabled: false,
+  );
   ManagePermissionHandler.requestAllPermissions();
 
   final Connectivity connectivity = Connectivity();
