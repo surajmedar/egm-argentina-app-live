@@ -5,6 +5,7 @@ import 'package:egmfoundation/utils/manage_permission_handler.dart';
 import 'package:egmfoundation/utils/router_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mercadopago_sdk_flutter/mercadopago_sdk_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -27,7 +28,7 @@ void main() async {
   getItSetupInit();
   MercadoPagoSDK.shared.initialize(
     publicKey: 'APP_USR-a4a037e5-cc40-43ba-acc0-c68788701f56',
-    countryCode: 'US',
+    countryCode: 'ARG',
     analyticsEnabled: false,
   );
   ManagePermissionHandler.requestAllPermissions();

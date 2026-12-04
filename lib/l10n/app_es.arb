@@ -302,5 +302,7 @@
   "polishLbl": "Polaco",
   "churchNameLbl": "Nombre de la iglesia",
   "VolDescLbl": "Descripción del voluntario",
-  "PubDescLbl": "Descripción del editor"
+  "PubDescLbl": "Descripción del editor",
+  "volDescLbl": "Descripción del voluntario",
+  "pubDescLbl": "Descripción del editor"
 }

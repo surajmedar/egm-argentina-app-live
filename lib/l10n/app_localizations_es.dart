@@ -938,8 +938,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get churchNameLbl => 'Nombre de la iglesia';
 
   @override
-  String get volDescLbl => 'Volunteer description';
+  String get volDescLbl => 'Descripción del voluntario';
 
   @override
-  String get pubDescLbl => 'Publisher description';
+  String get pubDescLbl => 'Descripción del editor';
 }

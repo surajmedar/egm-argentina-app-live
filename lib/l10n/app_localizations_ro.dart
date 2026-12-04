@@ -184,7 +184,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get romanianLbl => 'Română';
 
   @override
-  String get spanishLbl => 'Spanish';
+  String get spanishLbl => 'Spaniolă';
 
   @override
   String get namePlHolder => 'Nume';
@@ -934,8 +934,8 @@ class AppLocalizationsRo extends AppLocalizations {
   String get churchNameLbl => 'Numele bisericii';
 
   @override
-  String get volDescLbl => 'Volunteer description';
+  String get volDescLbl => 'Descrierea voluntarului';
 
   @override
-  String get pubDescLbl => 'Publisher description';
+  String get pubDescLbl => 'Descrierea editorului';
 }
