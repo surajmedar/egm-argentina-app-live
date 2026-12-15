@@ -83,7 +83,6 @@ flutter:
     - assets/images/pngs/donation/
     - assets/images/svgs/
     - assets/images/landing-page-img/
-    - .env
     - assets/images/Roboto-Regular.ttf
     - assets/images/Roboto-Bold.ttf
 
