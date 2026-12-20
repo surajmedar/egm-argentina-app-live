@@ -155,7 +155,7 @@ class LandingGridItem extends StatelessWidget {
     const routes = [
       RouterName.homeScreen,
       RouterName.onlineCourseScreen,
-      RouterName.eventScreen,
+      RouterName.eventsListScreen,
       RouterName.allStoreScreen,
       RouterName.navigationScreen,
       RouterName.navigationScreen,
