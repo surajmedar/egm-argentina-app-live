@@ -46,7 +46,7 @@ class EventDetailsScreen extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(5),
                   child: assetImage(
-                    imgPath: "${Constants.baseUrl}${event.mediaPath}${event.mediaUniqueName}",
+                    imgPath: "${Constants.baseUrl2}${event.mediaPath}${event.mediaUniqueName}",
                     height: 30,
                     width: 30,
                   ),

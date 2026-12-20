@@ -135,7 +135,7 @@ class _EventsListScreenState extends State<EventsListScreen> {
                                           borderRadius: BorderRadius.circular(5),
                                           child: assetImage(
                                             imgPath:
-                                                "${Constants.baseUrl}${eventObject?.mediaPath}${eventObject?.mediaUniqueName}",
+                                                "${Constants.baseUrl2}${eventObject?.mediaPath}${eventObject?.mediaUniqueName}",
                                             height: 30,
                                             width: 30,
                                           ),
